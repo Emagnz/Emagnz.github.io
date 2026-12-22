@@ -5,7 +5,6 @@ import { crearModelo } from '../taza/modelo.js';
 
 export const ANCHO = 3.6, ALTO = 4.7; // medidas exteriores del marco
 export const DISTANCIA = 21;
-const MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 
 export function azar(semilla) {
   let s = semilla;
@@ -25,7 +24,7 @@ export function textura(canvas, color = true) {
 }
 
 // Lámina: título, foto y nombre.
-function lamina(foto, fecha) {
+function lamina(foto) {
   return lienzo(1280, 1744, (g, w, h) => {
     g.fillStyle = '#eeeade';
     g.fillRect(0, 0, w, h);
@@ -48,11 +47,7 @@ function lamina(foto, fecha) {
     g.drawImage(foto, w / 2 - lado / 2 + 8, y + b / 2 - lado / 2 + 6, lado, lado);
     g.restore();
     g.fillStyle = '#2e241d';
-    texto('EMANUEL GONZALEZ', 1542, 118, 5);
-    if (!fecha) return;
-    g.fillStyle = '#5a493c';
-    const hoy = new Date();
-    texto(`${MESES[hoy.getMonth()]} ${hoy.getFullYear()}`.toUpperCase(), 1636, 68, 6);
+    texto('EMANUEL GONZALEZ', 1588, 126, 5);
   });
 }
 
@@ -167,8 +162,7 @@ export function panos() {
   });
 }
 
-// fecha: false se usa para exportar img/cuadro.webp, que no puede cambiar de mes.
-export async function crearPared(canvas, { fecha = true, esmaltes = [] } = {}) {
+export async function crearPared(canvas, { esmaltes = [] } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
   renderer.setClearColor(0, 0);
   renderer.shadowMap.enabled = true;
@@ -235,7 +229,7 @@ export async function crearPared(canvas, { fecha = true, esmaltes = [] } = {}) {
   const negro = textura(veta('#231d19', '#4a3f36', '#0c0908', 9));
   negro.wrapS = negro.wrapT = THREE.RepeatWrapping;
   const marco = new THREE.Mesh(geometriaMarco(ANCHO, ALTO), new THREE.MeshStandardMaterial({ map: negro, roughness: 0.42, side: THREE.DoubleSide }));
-  const papel = new THREE.Mesh(new THREE.PlaneGeometry(ANCHO - 0.4, ALTO - 0.4), new THREE.MeshStandardMaterial({ map: textura(lamina(foto, fecha)), roughness: 0.85 }));
+  const papel = new THREE.Mesh(new THREE.PlaneGeometry(ANCHO - 0.4, ALTO - 0.4), new THREE.MeshStandardMaterial({ map: textura(lamina(foto)), roughness: 0.85 }));
   papel.position.z = 0.085;
   const vidrio = new THREE.Mesh(new THREE.PlaneGeometry(ANCHO - 0.42, ALTO - 0.42), new THREE.MeshStandardMaterial({ color: 0, roughness: 0.04, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, envMapIntensity: 1.5 }));
   vidrio.position.z = 0.13;
