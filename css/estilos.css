@@ -1,0 +1,714 @@
+@font-face {
+  font-family: "Hedvig Letters Serif";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/hedvig-letters-serif-400-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("../fonts/hanken-grotesk-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Kreon";
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../fonts/kreon-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Bebas Neue";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/bebas-neue-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fredericka the Great";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/fredericka-titulo.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Caveat Brush";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/caveat-brush-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Sometype Mono";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/sometype-mono-latin.woff2") format("woff2");
+}
+
+:root {
+  /* Paleta de referencia (provisional) */
+  --crema: #f4efe6;
+  --arena: #d9c7ae;
+  --tostado: #967254;
+  --espresso: #49372b;
+  --salvia: #82917a;
+  --salvia-clara: #b9c4ae;
+
+  /* Derivados */
+  --papel: #fcf9f3;
+  --tinta-suave: #6b5342;
+
+  --serif: "Hedvig Letters Serif", Georgia, serif;
+  --sans: "Hanken Grotesk", system-ui, sans-serif;
+
+  --imprenta: "Kreon", Rockwell, Georgia, serif; /* solo en la carta lateral */
+
+  --margen: clamp(2rem, 6.5vw, 7.5rem);
+  --salida: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--crema);
+  color: var(--espresso);
+  font: 400 1.0625rem/1.6 var(--sans);
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--arena) var(--crema);
+}
+body { margin: 0; overflow-x: clip; }
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; }
+::selection { background: var(--espresso); color: var(--crema); }
+:focus-visible { outline: 2px solid var(--espresso); outline-offset: 4px; border-radius: 3px; }
+main:focus { outline: none; }
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.saltar {
+  position: absolute;
+  z-index: 20;
+  top: 0.75rem;
+  left: 50%;
+  padding: 0.6rem 1rem;
+  background: var(--espresso);
+  color: var(--crema);
+  transform: translate(-50%, -200%);
+}
+.saltar:focus { transform: translate(-50%, 0); }
+
+/* Barra superior: se va con el desplazamiento */
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  height: 6rem;
+  padding-inline: var(--margen);
+}
+.barra a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+.barra__marca {
+  min-width: 2.75rem;
+  font: 400 1.625rem/1 var(--serif);
+  letter-spacing: -0.02em;
+}
+.barra__lista { display: flex; flex-wrap: wrap; gap: 0 2.25rem; }
+.barra__lista a {
+  font-size: 1rem;
+  text-decoration: underline transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.4em;
+  transition: text-decoration-color 180ms ease;
+}
+@media (hover: hover) {
+  .barra__lista a:hover { text-decoration-color: currentColor; }
+}
+
+/* Portada */
+.portada {
+  position: relative;
+  overflow: clip;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 3.5rem);
+  min-height: max(40rem, 100svh);
+  padding: 6rem var(--margen) 3rem;
+}
+.portada h1 {
+  font-size: clamp(3.25rem, 6.3vw, 6rem);
+  line-height: 0.98;
+}
+.portada h1 span { display: block; }
+.portada__texto p {
+  max-width: 29em;
+  margin-top: 1.75rem;
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.portada__taza {
+  position: relative;
+  justify-self: center;
+  width: min(112%, calc(100svh - 7rem));
+  min-width: 24rem;
+  aspect-ratio: 1;
+}
+/* El movimiento es de js/portada.js. La imagen solo aparece si la escena no puede cargarse. */
+.js .portada__taza img { opacity: 0; }
+.js .portada__taza.fija img { opacity: 1; transition: opacity 500ms ease; }
+.portada__taza img,
+.portada__taza canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Secciones */
+.seccion { padding: clamp(5rem, 13vh, 9rem) var(--margen); }
+.seccion h2 { font-size: clamp(2.5rem, 4.6vw, 4.25rem); line-height: 1.02; }
+
+/* Sobre mí: una pared con el cuadro colgado. El lienzo 3D (js/sobre-mi.js) toma sus medidas de acá;
+   mientras carga, o si no puede, quedan la imagen del cuadro y los azulejos en CSS. */
+.sobre {
+  --zocalo: clamp(9rem, 22vh, 13rem);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(2.5rem, 7vw, 7rem);
+  padding-bottom: calc(var(--zocalo) + clamp(4.5rem, 11vh, 7rem));
+  padding-left: max(var(--margen), 5.25rem); /* deja aire entre la carta plegada y el marco */
+}
+.pared {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  /* La pared nace de la crema de la portada */
+  mask-image: linear-gradient(transparent, #000 9rem);
+}
+.zocalo {
+  position: absolute;
+  z-index: -2;
+  inset: auto 0 0;
+  height: var(--zocalo);
+  border-top: 1rem solid #8a6243;
+  background:
+    linear-gradient(90deg, #d8cdb9 3px, transparent 3px) 0 0 / 102px 100px,
+    linear-gradient(#d8cdb9 3px, transparent 3px) 0 0 / 100% 50px,
+    var(--salvia);
+}
+.cuadro {
+  justify-self: end;
+  width: min(100%, 25rem);
+  aspect-ratio: 3.6 / 4.7;
+}
+.cuadro img { display: block; width: 100%; height: auto; filter: drop-shadow(8px 12px 12px rgb(73 55 43 / 0.35)); }
+.viva .pared { opacity: 1; transition: opacity 500ms ease; }
+.viva .cuadro img { opacity: 0; transition: opacity 500ms ease; }
+
+.sobre__texto { max-width: 33rem; font-size: 1.125rem; }
+.sobre__titulo {
+  margin-top: 1rem;
+  font: 400 clamp(1.5rem, 2.3vw, 2rem)/1.15 var(--serif);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.sobre__busco .enlace { display: inline-block; min-height: 0; padding-block: 0.6rem; margin-block: -0.6rem; }
+.sobre__titulo + p { margin-top: 1.75rem; }
+.sobre__texto p + p:not(.sobre__titulo + p) { margin-top: 1rem; }
+
+/* Proyectos: cada uno es una taza servida junto a su tarjeta impresa */
+.pedidos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(3rem, 5vw, 5rem) clamp(2rem, 3.5vw, 4rem);
+  margin-top: 3.5rem;
+}
+.pedido {
+  --taza: clamp(17rem, 23vw, 21rem);
+  position: relative;
+  display: grid;
+  align-items: center;
+  padding-left: calc(var(--taza) * 0.52);
+}
+.pedido__taza {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: calc(var(--taza) * -0.06);
+  width: var(--taza);
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  clip-path: circle(49%);
+}
+.pedido__taza img,
+.pedido__taza canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.pedido__taza.viva img { visibility: hidden; }
+.tarjeta {
+  --filete: #8a6640;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  min-height: 23rem;
+  padding: 2.5rem 2.25rem 2.25rem calc(var(--taza) * 0.36 + 1.5rem);
+  background: radial-gradient(120% 90% at 60% 42%, #f8ecd2 30%, #eedcb8 100%);
+  color: #4a2f1a;
+  font: 400 1.0625rem/1.4 var(--imprenta);
+  box-shadow: 0 1px 2px rgb(73 55 43 / 0.18), 0 14px 30px -10px rgb(73 55 43 / 0.3);
+}
+.tarjeta .carta__esquina { width: 2.75rem; height: 2.75rem; }
+.tarjeta h3 {
+  font: 700 clamp(1.5rem, 1.9vw, 1.875rem)/1.05 var(--imprenta);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.tarjeta h3 + p { margin-top: 0.75rem; }
+.tarjeta__origen { margin-top: 0.625rem; color: #6b4a2c; }
+.tarjeta__tecnicas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid color-mix(in srgb, var(--filete) 60%, transparent);
+  font-weight: 600;
+}
+.tarjeta .enlace { margin-top: 0.25rem; font-weight: 600; }
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+@media (hover: hover) {
+  .enlace:hover, .pie a:hover { text-decoration-thickness: 2px; }
+}
+
+/* Tecnologías: pizarra. El tablero 3D (js/tecnologias.js) toma el tamaño de esta caja;
+   si no puede dibujarse, quedan el marco y el fondo en CSS. */
+.tecnologias { overflow-x: clip; } /* la sombra del tablero llega al borde */
+.pizarra {
+  position: relative;
+  isolation: isolate;
+  max-width: 70rem;
+  margin-inline: auto;
+  padding: clamp(4rem, 6vw, 6rem) clamp(3.5rem, 8vw, 8rem) clamp(5.5rem, 8vw, 7.5rem);
+  color: #f1ede0;
+}
+.pizarra::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  border: 28px solid #8a6243;
+  background: #2f3a33;
+}
+.pizarra.viva::before { visibility: hidden; }
+.pizarra__lienzo {
+  position: absolute;
+  z-index: -1;
+  top: -70px;
+  left: -70px;
+  width: calc(100% + 140px);
+  height: calc(100% + 140px);
+  pointer-events: none;
+}
+.pizarra ::selection { background: #f1ede0; color: #2f3a33; }
+.tiza { mask: url("../img/tiza.webp") 0 0 / 256px; mask-clip: no-clip; }
+.sin-escribir { opacity: 0; }
+
+.pizarra__titulo { display: flex; align-items: center; justify-content: center; gap: clamp(1rem, 2.5vw, 2.25rem); }
+.pizarra h2 { font: 400 clamp(2.75rem, 6vw, 5.5rem)/1.1 "Fredericka the Great", var(--serif); letter-spacing: 0; }
+.pizarra__flor { flex: 0 1 11rem; min-width: 0; height: 2.5rem; fill: #cfd6c4; opacity: 0.8; mask: url("../img/tiza.webp") 0 0 / 256px; }
+.pizarra__flor:first-child { scale: -1 1; }
+.pizarra ul {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: clamp(0.5rem, 1.2vw, 1.25rem) 2rem;
+  max-width: 54rem;
+  margin: clamp(2rem, 4vw, 3.5rem) auto 0;
+}
+.pizarra li { white-space: nowrap; font: 400 clamp(1.875rem, 3.2vw, 3rem)/1.25 "Caveat Brush", var(--sans); }
+.pizarra li .tiza { position: relative; display: inline-block; padding-bottom: 0.1em; }
+.pizarra li .tiza::after { /* subrayado a mano */
+  content: "";
+  position: absolute;
+  inset: auto -0.1em 0;
+  height: 0.22em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 9C40 3 82 5 118 6s60-1 79-3C160 7 110 9 62 12' fill='none' stroke='%23e3b795' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0);
+}
+@media (hover: hover) {
+  .pizarra li .tiza:hover::after { clip-path: inset(0); transition: clip-path 260ms ease-out; }
+}
+.pizarra__tiza { /* el origen es la punta */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.pizarra__tiza.visible { opacity: 1; }
+.pizarra__tiza::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -6px;
+  width: 11px;
+  height: 46px;
+  border-radius: 3px 3px 4px 4px;
+  background: linear-gradient(90deg, #fffdf6, #efe9da 55%, #c9c1ae);
+  box-shadow: 3px 4px 5px rgb(0 0 0 / 0.3);
+  transform: rotate(38deg);
+  transform-origin: 50% 100%;
+}
+
+/* Contacto y pie: cierre sobre espresso */
+.contacto,
+.pie {
+  --tinta-suave: var(--arena);
+  background: var(--espresso);
+  color: var(--crema);
+}
+.contacto ::selection, .pie ::selection { background: var(--crema); color: var(--espresso); }
+.contacto :focus-visible, .pie :focus-visible { outline-color: var(--crema); }
+.contacto { margin-top: clamp(2rem, 6vh, 5rem); overflow-x: clip; }
+
+/* Ticket: sale de la ranura al llegar (js/contacto.js). Sin JavaScript queda ya impreso. */
+.impresora { position: relative; width: min(100%, 37rem); margin-inline: auto; perspective: 1400px; }
+.impresora::before { /* ranura */
+  content: "";
+  position: absolute;
+  inset: -0.625rem -1.75rem auto;
+  height: 1.25rem;
+  border-radius: 0.625rem;
+  background: linear-gradient(#0f0906 25%, #21160f 60%, #35261c);
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.8), 0 1px 0 rgb(244 239 230 / 0.2), 0 -1px 0 rgb(0 0 0 / 0.35);
+}
+.impresora__salida { clip-path: inset(0 -6rem -8rem); transform-style: preserve-3d; }
+.ticket { position: relative; transform-origin: 50% 0; color: #2e2621; font-family: "Sometype Mono", ui-monospace, monospace; }
+.ticket__papel { position: absolute; inset: 0; filter: drop-shadow(0 2px 2px rgb(20 10 5 / 0.35)) drop-shadow(-14px 22px 20px rgb(20 10 5 / 0.42)); }
+.ticket__papel::before {
+  --diente: 0.875rem;
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* sombra de la ranura, curva del papel y luz de costado */
+  background:
+    linear-gradient(rgb(46 32 22 / 0.5), rgb(46 32 22 / 0.12) 1rem, transparent 3rem),
+    linear-gradient(transparent 62%, rgb(255 255 255 / 0.4) 80%, rgb(120 96 70 / 0.05) 90%, rgb(120 96 70 / 0.3)),
+    linear-gradient(100deg, rgb(120 96 70 / 0.16), transparent 22% 80%, rgb(255 255 255 / 0.4)),
+    #f7f2e7;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--diente) / 2 + 0.5px) no-repeat,
+    conic-gradient(from -45deg at 50% 100%, transparent, #000 1deg 89deg, transparent 90deg) bottom / var(--diente) calc(var(--diente) / 2) round no-repeat;
+}
+.ticket__texto { container-type: inline-size; position: relative; margin-inline: clamp(1.25rem, 7vw, 3rem); padding-block: 3.75rem 4rem; }
+.ticket h2 { font: 700 clamp(2.25rem, 13cqi, 4rem)/1 "Sometype Mono", ui-monospace, monospace; letter-spacing: -0.04em; text-align: center; text-transform: uppercase; }
+.ticket__nombre { margin-top: 0.75rem; font-size: 1.125rem; text-align: center; }
+.ticket__invitacion, .ticket__correo, .ticket__perfiles { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 2px dashed rgb(46 38 33 / 0.55); }
+.ticket__invitacion { text-wrap: pretty; }
+.ticket__renglon { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; }
+.ticket__correo > a { display: block; padding-block: 0.625rem; font-size: min(2.625rem, 6.8cqi); font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; white-space: nowrap; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+.ticket__copiar { min-width: 6.5rem; min-height: 2.75rem; padding: 0 0.75rem; border: 2px solid currentColor; border-radius: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.ticket__copiar[hidden] { display: none; }
+.ticket__copiar:active { background: #2e2621; color: #f7f2e7; }
+.ticket__perfiles { padding-top: 1rem; }
+.ticket__perfiles a { text-decoration: none; }
+.ticket__perfiles a::before { content: ""; order: 1; flex: 1; height: 2px; background: radial-gradient(circle, currentColor 1px, transparent 1.3px) 0 50% / 8px 2px repeat-x; opacity: 0.7; }
+.ticket__perfiles a span:last-child { order: 2; white-space: nowrap; font-weight: 700; text-decoration: underline 1px; text-underline-offset: 0.3em; }
+.ticket ::selection { background: #2e2621; color: #f7f2e7; }
+.ticket :focus-visible { outline-color: #2e2621; }
+@media (hover: hover) {
+  .ticket__correo > a:hover { text-decoration-thickness: 4px; }
+  .ticket__perfiles a:hover span:last-child { text-decoration-thickness: 3px; }
+  .ticket__copiar:hover { background: #2e2621; color: #f7f2e7; }
+}
+@media (min-width: 1680px) and (min-height: 860px) { .impresora { width: 42rem; } .ticket { font-size: 1.1875rem; } }
+@media (max-width: 38rem) { .impresora::before { inset-inline: -0.75rem; } .ticket__perfiles a { gap: 0.625rem; font-size: 0.9375rem; } }
+@media (max-width: 22rem) { .ticket__perfiles a { gap: 0.375rem; font-size: 0.8125rem; } }
+
+.pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  position: relative;
+  margin-top: -2px;
+  padding: 1.5rem var(--margen);
+}
+.pie a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+
+/* Carta lateral */
+.carta {
+  --asoma: 3.125rem;
+  --ancho: min(19.5rem, 100vw - 2.5rem);
+  position: fixed;
+  z-index: 10;
+  top: 50%;
+  left: 0;
+  width: var(--ancho);
+  visibility: hidden;
+  transform: translate(-105%, -50%);
+  transition: transform 420ms var(--salida), visibility 0s 420ms;
+}
+.carta.disponible {
+  visibility: visible;
+  transform: translate(calc(var(--asoma) - 100%), -50%);
+  transition: transform 420ms var(--salida), visibility 0s;
+}
+.carta.abierta { transform: translate(0, -50%); }
+
+/* Papel viejo con doble filete y volutas, como una carta impresa antigua. */
+.carta__hoja {
+  --filete: #8a6640;
+  position: relative;
+  padding: 2.125rem 2.25rem 3.75rem 2rem;
+  transform-origin: 0 50%;
+  background: radial-gradient(120% 90% at 50% 42%, #f8ecd2 30%, #eedcb8 100%);
+  color: #4a2f1a;
+  font-family: var(--imprenta);
+  text-align: center;
+  box-shadow: 0 1px 2px rgb(73 55 43 / 0.18), 0 14px 34px -8px rgb(73 55 43 / 0.32);
+}
+/* Papel que sigue fuera de la pantalla: tapa el hueco cuando la hoja se inclina */
+.carta__hoja::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(100% - 1px) 0 auto;
+  width: 2rem;
+  background: #eedcb8;
+}
+.carta__orla {
+  position: absolute;
+  inset: 0.4375rem;
+  border: 1.5px solid var(--filete);
+  color: var(--filete);
+  pointer-events: none;
+}
+.carta__orla::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid var(--filete);
+  opacity: 0.65;
+}
+.carta__esquina {
+  position: absolute;
+  width: 3.625rem;
+  height: 3.625rem;
+  fill: currentColor;
+}
+.carta__esquina:nth-child(1) { top: 0; left: 0; }
+.carta__esquina:nth-child(2) { top: 0; right: 0; scale: -1 1; }
+.carta__esquina:nth-child(3) { bottom: 0; left: 0; scale: 1 -1; }
+.carta__esquina:nth-child(4) { bottom: 0; right: 0; scale: -1 -1; }
+
+.carta__titulo {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.carta__titulo span {
+  display: block;
+  font-size: 2.375rem;
+  letter-spacing: 0.01em;
+  /* Relieve de imprenta: segunda tinta corrida */
+  text-shadow: 1px 1px 0 #f8ecd2, 2px 2px 0 rgb(138 102 64 / 0.55);
+}
+.carta__lema {
+  margin-top: 0.625rem;
+  padding-block: 0.25rem;
+  border-block: 1px solid color-mix(in srgb, var(--filete) 60%, transparent);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.carta__rubro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  margin-top: 1.125rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.carta__flor { flex: 1; min-width: 0; height: 1rem; fill: var(--filete); }
+.carta__flor:first-child { scale: -1 1; }
+
+.carta__lista { margin: 0.5rem 0 0; padding: 0; list-style: none; text-align: left; }
+.carta__lista a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1ch;
+  align-content: center;
+  column-gap: 0.375rem;
+  min-height: 3.125rem;
+  color: inherit;
+  text-decoration: none;
+}
+.carta__plato {
+  display: flex;
+  align-items: baseline;
+  gap: 0.375rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.carta__plato::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: radial-gradient(circle, currentColor 0.8px, transparent 1.1px) 0 50% / 5px 2px repeat-x;
+  opacity: 0.6;
+}
+.carta__numero { font-size: 1.125rem; font-weight: 500; line-height: 1.2; color: #7a5732; text-align: center; transition: color 260ms ease; }
+.carta__detalle { font-size: 0.875rem; line-height: 1.25; color: #6b4a2c; }
+.carta__lista a[aria-current] .carta__plato,
+.carta__lista a[aria-current] .carta__numero { font-weight: 700; color: #331d0d; }
+.carta__lista a[aria-current] .carta__plato::after { opacity: 1; }
+@media (hover: hover) {
+  .carta__lista a:hover .carta__detalle { color: #331d0d; text-decoration: underline 1px; text-underline-offset: 0.25em; }
+}
+
+/* Plegada solo asoma la columna de números; el resto no se lee ni recibe foco. */
+.carta__titulo, .carta__lema, .carta__rubro, .carta__lista a {
+  visibility: hidden;
+  transition: visibility 0s 300ms;
+}
+.carta__numero { visibility: visible; }
+.carta.abierta :is(.carta__titulo, .carta__lema, .carta__rubro, .carta__lista a) { visibility: visible; transition-delay: 0s; }
+
+.carta__borde {
+  position: absolute;
+  inset: 0 -1rem 0 auto;
+  width: calc(var(--asoma) + 1rem);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.carta__borde:focus-visible { outline-offset: -4px; }
+.carta.abierta .carta__borde { pointer-events: none; }
+
+/* La carta crece con la pantalla, siempre que entre a lo alto. */
+@media (min-width: 1400px) and (min-height: 760px) { .carta { zoom: 1.15; } }
+@media (min-width: 1680px) and (min-height: 860px) { .carta { zoom: 1.35; } }
+@media (min-width: 2400px) and (min-height: 1150px) { .carta { zoom: 1.7; } }
+
+@media (max-width: 74rem) {
+  .pedidos { grid-template-columns: minmax(0, 42rem); justify-content: center; }
+  .pedido { --taza: 21rem; }
+  .tarjeta { min-height: 21rem; }
+}
+@media (max-width: 52rem) {
+  .barra {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    height: auto;
+    padding-block: 0.75rem 0;
+  }
+  .barra nav { width: 100%; }
+  .barra__lista { justify-content: space-between; gap: 0 0.75rem; max-width: 30rem; }
+  .barra__lista a { font-size: 0.9375rem; }
+
+  .portada {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 0.5rem;
+    min-height: 0;
+    padding-block: 9.5rem 3rem;
+  }
+  .portada h1 { font-size: clamp(3rem, 15vw, 5.5rem); }
+  .portada__texto p { margin-top: 1.25rem; }
+  .portada__taza { width: min(100% + 2rem, 34rem); min-width: 0; margin-inline: -1rem; }
+
+  .sobre { grid-template-columns: minmax(0, 1fr); gap: 2.75rem; padding-left: var(--margen); }
+  .cuadro { justify-self: center; width: min(82%, 22rem); }
+  .pizarra { margin-inline: -0.5rem; padding: 3.75rem 2.75rem 5rem; }
+
+  .carta { --asoma: 1.375rem; }
+  .carta__hoja { padding-inline: 1.625rem 0.6875rem; }
+  .carta__hoja > :not(.carta__orla, .carta__lista) { margin-right: 1.125rem; }
+  .carta__orla { inset: 0.25rem; border-width: 1px; }
+  .carta__orla::before { display: none; }
+  .carta__borde { inset-inline-end: -1.5rem; width: 2.75rem; }
+}
+@media (max-width: 40rem) {
+  .pedidos { gap: 2.5rem; margin-top: 2rem; }
+  .pedido { --taza: min(18rem, 78vw); padding: calc(var(--taza) * 0.62) 0 0; }
+  .pedido__taza { top: 0; left: 50%; translate: -50% 0; }
+  .tarjeta { min-height: 0; padding: calc(var(--taza) * 0.38 + 0.5rem) 1.75rem 2.75rem; }
+}
+@media (max-width: 38rem) {
+  .pizarra__flor { display: none; }
+  .pizarra { padding: 3rem 1.5rem 4.25rem 2.25rem; }
+  .pizarra::before { border-width: 18px; }
+  .pizarra h2 { font-size: clamp(2.25rem, 11.5vw, 4rem); }
+  .pizarra ul { grid-template-columns: repeat(2, auto); justify-content: space-evenly; column-gap: 0.75rem; }
+  .pizarra li { font-size: clamp(1.2rem, 6.4vw, 2.25rem); }
+}
+@media (max-width: 26rem) {
+  :root { --margen: 1.5rem; }
+  .barra__lista a { font-size: 0.8235rem; } /* 14 px */
+  .barra__lista { gap: 0 0.375rem; }
+}
+@media (max-width: 22rem) {
+  .barra__lista { justify-content: flex-start; gap: 0 1.25rem; }
+}
+@media (max-width: 22rem) {
+  .carta__esquina { width: 2.75rem; height: 2.75rem; }
+}
+@media (max-height: 36rem) {
+  .carta__hoja { padding-block: 0.75rem; }
+  .carta__titulo, .carta__lema, .carta__rubro, .carta__detalle, .carta__esquina { display: none; }
+  .carta__lista a { min-height: 2.75rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carta, .carta.disponible, .carta__numero { transition-duration: 0s; transition-delay: 0s; }
+}
