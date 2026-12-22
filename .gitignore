@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Notas internas: no se publican
+PRODUCT.md
+DESIGN.md
+docs/
+.impeccable/
+img/*.json
