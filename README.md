@@ -30,7 +30,7 @@ En el repositorio: **Settings → Pages → Deploy from a branch**, rama `main`,
 | `js/proyectos.js` | Viaje de las tazas desde la repisa hasta cada proyecto, y su movimiento |
 | `js/tecnologias.js` | Escritura con tiza |
 | `js/pizarra/` | Pizarra en 3D |
-| `js/contacto.js` | Impresión y vaivén del ticket, y botón para copiar el correo |
+| `js/contacto.js` | Impresión y vaivén del ticket |
 | `herramientas/` | Cálculo de la luz y del dibujo de la espuma; genera `img/luz-*.webp`. El sitio no lo usa al cargar |
 | `img/luz-*.webp` | Luz precalculada que usa la escena |
 | `img/cuadro.webp` | Cuadro fijo para equipos sin WebGL o con ahorro de datos |
