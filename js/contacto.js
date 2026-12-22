@@ -5,24 +5,6 @@ const ranura = document.querySelector('.impresora');
 const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 const limitar = (x, a, b) => Math.min(b, Math.max(a, x));
 
-// Copiar el correo
-const copiar = ticket.querySelector('.ticket__copiar');
-if (navigator.clipboard) {
-  const aviso = copiar.firstElementChild, correo = ticket.querySelector('.ticket__correo > a').textContent;
-  let vuelta;
-  copiar.hidden = false;
-  copiar.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(correo);
-      aviso.textContent = 'Copiado';
-    } catch {
-      aviso.textContent = 'No se pudo';
-    }
-    clearTimeout(vuelta);
-    vuelta = setTimeout(() => { aviso.textContent = 'Copiar'; }, 2200);
-  });
-}
-
 // Vaivén: el papel cuelga de la ranura y responde con resortes.
 const x = { v: 0, vel: 0, meta: 0 }, z = { v: 0, vel: 0, meta: 0 };
 let activo = false, antes = 0, impresion;
